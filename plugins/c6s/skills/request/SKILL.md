@@ -6,7 +6,11 @@ description: Prepare and create an exact c6s approval-gated action request, and 
 # Request with c6s
 
 An action request authorizes one exact process intent, not general secret access.
-Work only with remote metadata and never resolve the referenced value.
+Work only with remote Personal vault metadata and never resolve the referenced
+value. Follow [organization coordination](../find/references/profiles.md#organization-coordination-is-not-vault-authority).
+A Team membership or administrator role is not action authority. Stop if the
+intended reference is a Team vault; never substitute a Personal item or ask a
+manager or quorum to approve the user’s own execution.
 
 If the user wants a code returned rather than injected, use `c6s:otp` only when the
 owner has already enabled direct-code reads. Do not turn an injection request into
@@ -23,7 +27,7 @@ do not ask for another chat confirmation of the same executable and arguments.
    change the shared default profile for an agent task.
 2. For values, use remote item list/inspect to resolve the exact item ID, field ID,
    current revision, and `approved_injection` policy. For private files, use
-   `c6s attachment list <item-id> --json` to resolve the exact attachment ID,
+   `c6s --profile PROFILE attachment list <item-id> --json` to resolve the exact attachment ID,
    revision, ready state, filename, media type, size, and `approved_injection`
    policy. Stop if any part is ambiguous or ineligible; never export the file.
    A TOTP reference is the narrow exception to ordinary injection policy: require an

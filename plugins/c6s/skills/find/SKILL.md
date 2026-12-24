@@ -1,6 +1,6 @@
 ---
 name: find
-description: Find and inspect c6s vault item and encrypted-attachment metadata without revealing protected values. Use to locate local or remote items, fields, files, policies, and exact revisions; do not retrieve plaintext or create approval requests.
+description: Find and inspect c6s organization coordination, vault item and encrypted-attachment metadata without revealing protected values. Use to locate local or remote items, fields, files, policies, and exact revisions; do not retrieve plaintext or create approval requests.
 ---
 
 # Find in c6s
@@ -9,6 +9,11 @@ Confirm the intended account and whether the task needs the local encrypted vaul
 the connected remote Personal vault. Follow [Profile binding](references/profiles.md):
 choose `PROFILE` once and pin it in every account-specific command. Do not switch the
 shared default. Prefer JSON output for exact identifiers.
+
+For an explicitly requested organization or membership lookup, follow the
+[read-only organization coordination boundary](references/profiles.md#organization-coordination-is-not-vault-authority).
+Organization metadata does not select a Team vault. Stop rather than falling
+back to Personal or local metadata when the intended item is in a Team.
 
 - List local metadata with `c6s --profile PROFILE item list --json`.
 - List synchronized metadata with `c6s --profile PROFILE item list --remote --json`.

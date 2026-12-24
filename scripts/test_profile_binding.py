@@ -17,6 +17,7 @@ from validate import (
     explicit_profile,
     profile_commands,
     validate_profile_binding,
+    validate_organization_coordination,
 )
 
 
@@ -52,6 +53,16 @@ def accept_returned(command: str, chosen: str) -> str:
 
 
 class ProfileBindingTests(unittest.TestCase):
+    def test_organization_coordination_boundary_and_pinned_examples(self):
+        validate_organization_coordination()
+        for command in ("c6s --profile PROFILE org list --json",
+                        "c6s --profile PROFILE org members list ORGANIZATION_ID --json"):
+            assert_profile_pinned(shlex.split(command))
+        for command in ("c6s org list --json",
+                        "c6s --profile OTHER org members list ORGANIZATION_ID --json"):
+            with self.assertRaises(AssertionError):
+                assert_profile_pinned(shlex.split(command))
+
     def test_all_documented_examples_are_pinned(self):
         validate_profile_binding()
 

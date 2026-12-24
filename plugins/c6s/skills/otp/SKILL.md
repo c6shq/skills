@@ -5,6 +5,10 @@ description: Use a c6s authenticator code for an authorized task. Read an alread
 
 # Use an OTP with c6s
 
+Use the exact selected Personal vault; Team membership does not grant code-read
+authority. Follow [organization coordination](../find/references/profiles.md#organization-coordination-is-not-vault-authority),
+and stop rather than substituting a Personal or local item for a Team reference.
+
 Use this for a current authenticator code, not its permanent setup key. It is a
 separate mode from approval-bound injection. Inspect `c6s version` and the help
 for the chosen mode: `c6s help otp get` before a direct read, or `c6s help otp request`

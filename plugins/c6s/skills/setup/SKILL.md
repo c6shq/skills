@@ -22,6 +22,9 @@ and the relevant `c6s help <command>` instead of assuming a newer command exists
   Keychain-read errors distinct and do not delete the profile for either one.
 - Inspect `c6s device status`, `c6s device remote-status`, `c6s vault status`, and
   `c6s vault remote-status` for the selected profile before changing state.
+- For an organization lookup, use the read-only coordination guidance in
+   [Profile binding](../find/references/profiles.md#organization-coordination-is-not-vault-authority).
+   Retain the selected account profile; do not select or persist a Team context.
 - Do not print Keychain contents, bearer credentials, vault keys, recovery material,
   or protected configuration.
 
