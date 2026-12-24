@@ -84,12 +84,29 @@ def validate_profile_binding() -> None:
         assert guard in guidance, f"Missing profile safety guidance: {guard}"
 
 
+def validate_organization_coordination() -> None:
+    guidance = (PLUGIN / "skills/find/references/profiles.md").read_text(encoding="utf-8")
+    commands = profile_commands(guidance)
+    assert ["c6s", "--profile", "PROFILE", "org", "list", "--json"] in commands
+    assert ["c6s", "--profile", "PROFILE", "org", "members", "list", "ORGANIZATION_ID", "--json"] in commands
+    for guard in (
+        "coordination roles, not", "immutable Personal organization",
+        "own trusted-device approval", "not a manager or quorum",
+        "unsupported Team vault boundary", "not permission to try another account",
+    ):
+        assert guard in guidance, f"Missing organization safety guidance: {guard}"
+    for name in ("find", "setup", "request", "run", "otp"):
+        text = (PLUGIN / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+        assert "#organization-coordination-is-not-vault-authority" in text
+
+
 def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def main() -> None:
     validate_profile_binding()
+    validate_organization_coordination()
     codex = load_json(PLUGIN / ".codex-plugin" / "plugin.json")
     claude = load_json(PLUGIN / ".claude-plugin" / "plugin.json")
     codex_marketplace = load_json(ROOT / ".agents" / "plugins" / "marketplace.json")
@@ -97,7 +114,7 @@ def main() -> None:
     mcp = load_json(PLUGIN / ".mcp.json")["mcpServers"]["c6s"]
 
     assert codex["name"] == claude["name"] == "c6s"
-    assert codex["version"] == claude["version"] == "0.1.23"
+    assert codex["version"] == claude["version"] == "0.1.24"
     assert codex_marketplace["name"] == claude_marketplace["name"] == "c6s-skills"
     assert codex_marketplace["plugins"][0]["source"]["path"] == "./plugins/c6s"
     assert claude_marketplace["plugins"][0]["version"] == codex["version"]

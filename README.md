@@ -11,7 +11,7 @@ Product source code remains private during beta.
 The single `c6s` plugin provides six intentionally separated workflows:
 
 - `c6s:setup` — install, connect, configure, and diagnose c6s;
-- `c6s:find` — locate and inspect vault metadata without values;
+- `c6s:find` — locate and inspect organization coordination and vault metadata without values;
 - `c6s:otp` — read an already owner-permitted current OTP code with exact expiry;
 - `c6s:organize` — structure items, fields, agent-use policy, and authorized encrypted file uploads;
 - `c6s:request` — create one exact approval-gated process request and optionally wait without execution;
@@ -69,7 +69,7 @@ c6s --profile PROFILE request wait REQUEST_ID --execute --json
 ```
 
 Use one of these modes, not both as a fixed sequence. The skills explain supervised
-process handles, the five-minute request/two-minute grant windows, result parsing,
+process handles, the request’s actual approval and execution windows, result parsing,
 safe timeout recovery and no automatic replay. No approval callback, persistent
 daemon or agent-approval capability is introduced.
 
@@ -92,6 +92,11 @@ CLI v0.11.3 configurable approval and execution windows.
 Both built-in defaults are 15 minutes; per-request options override saved channel
 defaults. Reading configuration does not approve a request or enable secret access.
 Use compatible V4 approval clients; older clients reject V4 requests.
+
+Skills 0.1.24 document bounded, profile-pinned read-only organization and member
+metadata when the installed CLI exposes it. This does not switch a Team context,
+enable shared vaults, or grant approval/execution authority. No new plugin tool or
+mutation is added.
 
 ## License
 

@@ -8,7 +8,10 @@ description: Inspect and execute one exact c6s action request with a one-time gr
 Use the exact request ID and pin the selected profile. Inspect it before waiting or
 executing and verify that it matches the action the user intends now: summary,
 executable, arguments, working directory, item and field or attachment IDs,
-revisions, filenames, and environment destinations.
+revisions, filenames, and environment destinations. Follow the
+[organization coordination boundary](../find/references/profiles.md#organization-coordination-is-not-vault-authority):
+Team membership is not execution authority, and this workflow does not select
+a Team vault. Stop rather than substituting a Personal request.
 
 For an already approved request, require `grantState: available` and
 `effectiveState: executable`, not just `state: approved`. For a pending request,

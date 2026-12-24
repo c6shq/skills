@@ -10,7 +10,8 @@ pin it in every account-specific command, including verification and retries. Do
 switch the shared default. Inspect the selected account, local vault status, the
 current item, and the installed `c6s help item` surface before mutation. Preserve
 unrelated fields and revisions; the profile selector does not isolate the legacy
-local vault.
+local vault. A Team membership does not grant vault write authority. Stop if
+the intended vault is a Team vault; never substitute Personal or local storage.
 
 Supported item kinds are `login`, `api_credential`, `secure_note`, `identity`,
 `certificate`, `ssh_key`, `database`, and `custom`. Supported semantic field kinds

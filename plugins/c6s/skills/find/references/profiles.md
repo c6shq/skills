@@ -20,6 +20,36 @@ default. Global discovery/help such as `c6s profile list --json`, `c6s version`,
 `c6s help item`, and `c6s attachment upload --help` does not need a profile selector.
 Changing the default is not part of either find or organize.
 
+## Organization coordination is not vault authority
+
+The installed CLI may expose read-only organization coordination. Check
+`c6s help org` first. For an explicitly authorized organization lookup, use:
+
+- `c6s --profile PROFILE org list --json` for the selected account’s bounded
+  Personal and Team organization metadata.
+- `c6s --profile PROFILE org members list ORGANIZATION_ID --json` only for
+  the exact intended organization, using its ID from the authorized list or
+  another verified reference. Read membership identities only when needed.
+
+The server checks the selected account’s current access. Treat organization
+names, member IDs and roles as protected metadata; return only what the task
+needs. Do not infer an exhaustive inventory beyond the bounded response.
+
+The `owner`, `admin`, and `member` roles are coordination roles, not
+vault-access or execution roles. Listing or reading a Team does not switch
+the immutable Personal organization, persist a Team context, select a
+workspace, grant access to Team keys, or authorize an action. The planned
+Team vault access roles (`view`, `edit`, `manage`) are separate; ordinary
+Team execution requires the requesting user’s own trusted-device approval,
+not a manager or quorum. Team vault access and execution are not activated by
+these metadata commands.
+
+If the intended item, attachment, OTP, or approval action belongs to a Team,
+stop at the unsupported Team vault boundary. Do not substitute a Personal or
+local vault, change the default profile, infer permissions from membership, or
+invent an organization selector or service-account workflow. An unavailable
+organization is not permission to try another account or mutate settings.
+
 ## Local vault limitation
 
 The legacy local `item` commands (without `--remote`) and local vault status use
