@@ -112,6 +112,10 @@ secret values, credentials, recovery material, or unredacted logs. Report suspec
 vulnerabilities privately using the c6s
 [security policy](https://github.com/c6shq/.github/blob/main/SECURITY.md).
 
+Skills 0.1.26 require an official installed CLI with the value-free general
+remote metadata correction (#115) for list/inspect; v0.11.12 Group-state metadata
+remains available without protected field values. No legacy Context fallback.
+
 Skills 0.1.25 add owner-authorized Group organization and explicit Ungrouped
 candidate guidance. Group names remain protected encrypted values with
 `never_agent`; Context is never a substitute. The dedicated CLI Group-state and

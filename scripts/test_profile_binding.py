@@ -19,6 +19,7 @@ from validate import (
     validate_profile_binding,
     validate_organization_coordination,
     validate_group_organization,
+    validate_hosted_metadata_floor,
 )
 
 
@@ -117,6 +118,9 @@ class ProfileBindingTests(unittest.TestCase):
                 ):
                     with self.subTest(argv=broken), self.assertRaises(AssertionError):
                         assert_profile_pinned(broken)
+
+    def test_hosted_metadata_floor_is_explicit(self):
+        validate_hosted_metadata_floor()
 
     def test_global_commands_need_no_selector(self):
         for command in ("c6s profile list --json", "c6s version", "c6s help item",

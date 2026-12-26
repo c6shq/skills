@@ -8,7 +8,9 @@ description: Create and organize c6s vault items, owner-authorized groups, seman
 Follow [Profile binding](../find/references/profiles.md): choose `PROFILE` once and
 pin it in every account-specific command, including verification and retries. Do not
 switch the shared default. Inspect the selected account, local vault status, the
-current item, and the installed `c6s help item` surface before mutation. Preserve
+current item, and the installed `c6s help item` surface before mutation. Apply the
+[hosted metadata read compatibility](../find/references/profiles.md#hosted-metadata-read-compatibility)
+gate to every remote readback and field-policy lookup. Preserve
 unrelated fields and revisions; the profile selector does not isolate the legacy
 local vault. A Team membership does not grant vault write authority. Stop if
 the intended vault is a Team vault; never substitute Personal or local storage.
@@ -40,8 +42,8 @@ group names. The native editor trims names, allows one line, and limits them to
 40 characters and 128 UTF-8 bytes.
 
 Check `c6s version`, `c6s help item list` and `c6s help item group` first.
-The dedicated group commands are under development, not guaranteed in installed
-releases. Only use an installed command whose help explicitly advertises the
+The dedicated group commands were released in v0.11.12; older or different
+installed clients may lack them. Only use an installed command whose help explicitly advertises the
 exact flags below for the chosen Personal vault/profile; legacy local V1 is
 unsupported. Do not use a generic mutation, an old item list, or a guessed
 revision as a fallback.
@@ -115,7 +117,8 @@ delete/re-upload or use `item policy` for an attachment.
   is not already available through an authorized local input channel, hand the stdin
   entry step to the user rather than asking them to paste it into the conversation.
 - Read the item back with `c6s --profile PROFILE item inspect <item-id> --json`
-  (add `--remote` for the remote item); never verify a mutation by revealing it.
+  (add `--remote` for the remote item only with the corrected official CLI);
+  otherwise use the exact owner-native verification. Never verify a mutation by revealing it.
 - A missing field is not a policy edit. Add it once through the authorized stdin
   path, then keep later policy changes value-preserving.
 

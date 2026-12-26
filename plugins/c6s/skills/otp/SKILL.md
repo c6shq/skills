@@ -29,8 +29,9 @@ destination. A denied direct read does not make approved OTP use unavailable.
    explicit `otpCodePolicy: allow_read`. The policy grants derived-code reads only;
    `never_agent` still forbids revealing the setup key. An absent/unknown policy is
    not permission for direct reads. Do not change policy to make the task work.
-   `item inspect --remote --json` on newer clients also reports
-   `otpCodeReadAllowed` explicitly; false means route to the alternatives below,
+   Follow [hosted metadata read compatibility](../find/references/profiles.md#hosted-metadata-read-compatibility)
+   before remote inspection; only a corrected official CLI may be used for that
+   value-free lookup. Its inspect result also reports `otpCodeReadAllowed` explicitly; false means route to the alternatives below,
    not that the authenticator is missing or broken.
 3. Immediately before the authorized destination needs its code, invoke:
 
