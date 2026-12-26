@@ -121,6 +121,20 @@ def validate_group_organization() -> None:
         assert guard in organize, f"Missing assignment safety guidance: {guard}"
 
 
+def validate_hosted_metadata_floor() -> None:
+    guidance = (PLUGIN / "skills/find/references/profiles.md").read_text(encoding="utf-8")
+    for guard in ("signed CLI", "#115", "v0.11.13", "Legacy remote list",
+                  "secret envelope", "not a substitute", "v0.11.12",
+                  "does not return field descriptors", "owner-native",
+                  "Never use a legacy"):
+        assert guard in guidance, f"Missing hosted metadata compatibility guard: {guard}"
+    for name in ("find", "organize", "otp"):
+        s = (PLUGIN / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+        assert "#hosted-metadata-read-compatibility" in s
+    assert ["c6s", "--profile", "PROFILE", "item", "list", "--remote",
+            "--group-state", "--json"] in profile_commands(guidance)
+
+
 def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -129,6 +143,7 @@ def main() -> None:
     validate_profile_binding()
     validate_organization_coordination()
     validate_group_organization()
+    validate_hosted_metadata_floor()
     codex = load_json(PLUGIN / ".codex-plugin" / "plugin.json")
     claude = load_json(PLUGIN / ".claude-plugin" / "plugin.json")
     codex_marketplace = load_json(ROOT / ".agents" / "plugins" / "marketplace.json")
@@ -136,7 +151,7 @@ def main() -> None:
     mcp = load_json(PLUGIN / ".mcp.json")["mcpServers"]["c6s"]
 
     assert codex["name"] == claude["name"] == "c6s"
-    assert codex["version"] == claude["version"] == "0.1.25"
+    assert codex["version"] == claude["version"] == "0.1.26"
     assert codex_marketplace["name"] == claude_marketplace["name"] == "c6s-skills"
     assert codex_marketplace["plugins"][0]["source"]["path"] == "./plugins/c6s"
     assert claude_marketplace["plugins"][0]["version"] == codex["version"]

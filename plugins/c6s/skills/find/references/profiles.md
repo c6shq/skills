@@ -50,6 +50,29 @@ local vault, change the default profile, infer permissions from membership, or
 invent an organization selector or service-account workflow. An unavailable
 organization is not permission to try another account or mutate settings.
 
+## Hosted metadata read compatibility
+
+Pin the officially installed CLI version and its help before opening remote item
+metadata. The value-free general remote list/inspect correction is in signed CLI
+source #115, intended for stable v0.11.13. Do not assume the release is published
+or installed merely because the source or help advertises list/inspect. Use
+general remote list/inspect only after verifying an official installed release
+containing that correction. Legacy remote list can infer a Context value from
+protected arbitrary fields; legacy inspect can open the secret envelope even
+when its output looks like metadata. Filtering that legacy output afterward is
+not a substitute for the metadata-only reader.
+
+For v0.11.12 with the dedicated Group-state help, use the value-free
+`c6s --profile PROFILE item list --remote --group-state --json` for requested
+item ID/title/kind/revision/state only. It does not return field descriptors,
+agent policy, group names, or secret values. If the task needs an exact field
+descriptor and the corrected official CLI is not installed, use owner-native
+metadata confirmation or stop for an official update. Never use a legacy
+generic remote inspect, guessed policy/revision, direct Keychain inspection,
+unofficial binaries, or a different account as a workaround. Exact approved
+request execution remains separate; this rule does not grant access or change
+field policy.
+
 ## Local vault limitation
 
 The legacy local `item` commands (without `--remote`) and local vault status use
