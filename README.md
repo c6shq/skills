@@ -123,3 +123,7 @@ assignment commands are conditional on installed help, not a promise that a
 released binary supports them. If unsupported or the native editor is locked,
 report the boundary rather than guessing metadata or reassigning existing
 groups. No agent approval, new custody or deletion behavior is introduced.
+
+Skills 0.1.27 document shared signing credential inventory, app-specific profile
+scope, existing exact references and coordination of metadata edits after active
+approvals finish. No new credential access, generation or approval capability.
