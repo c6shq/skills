@@ -13,7 +13,7 @@ The single `c6s` plugin provides six intentionally separated workflows:
 - `c6s:setup` — install, connect, configure, and diagnose c6s;
 - `c6s:find` — locate and inspect organization coordination and vault metadata without values;
 - `c6s:otp` — read an already owner-permitted current OTP code with exact expiry;
-- `c6s:organize` — structure items, fields, agent-use policy, and authorized encrypted file uploads;
+- `c6s:organize` — structure items, owner-authorized groups, fields, agent-use policy, and authorized encrypted file uploads;
 - `c6s:request` — create one exact approval-gated process request and optionally wait without execution;
 - `c6s:run` — execute one approved request, or wait for human approval before an explicitly authorized action.
 
@@ -111,3 +111,11 @@ Report workflow bugs and feature requests in
 secret values, credentials, recovery material, or unredacted logs. Report suspected
 vulnerabilities privately using the c6s
 [security policy](https://github.com/c6shq/.github/blob/main/SECURITY.md).
+
+Skills 0.1.25 add owner-authorized Group organization and explicit Ungrouped
+candidate guidance. Group names remain protected encrypted values with
+`never_agent`; Context is never a substitute. The dedicated CLI Group-state and
+assignment commands are conditional on installed help, not a promise that a
+released binary supports them. If unsupported or the native editor is locked,
+report the boundary rather than guessing metadata or reassigning existing
+groups. No agent approval, new custody or deletion behavior is introduced.

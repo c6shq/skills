@@ -1,6 +1,6 @@
 ---
 name: find
-description: Find and inspect c6s organization coordination, vault item and encrypted-attachment metadata without revealing protected values. Use to locate local or remote items, fields, files, policies, and exact revisions; do not retrieve plaintext or create approval requests.
+description: Find and inspect c6s organization coordination, vault item, group-state and encrypted-attachment metadata without revealing protected values. Use to locate local or remote items, fields, files, policies, and exact revisions; do not retrieve plaintext or create approval requests.
 ---
 
 # Find in c6s
@@ -23,6 +23,36 @@ back to Personal or local metadata when the intended item is in a Team.
 - List one remote item's encrypted-file metadata with
   `c6s --profile PROFILE attachment list <remote-item-id> --json`; this returns IDs, revisions,
   filenames, media types, sizes, states, and policies, never file contents.
+
+## Find Ungrouped candidates without reading group names
+
+For item-list organization, Group is an encrypted protected field with the
+reserved role `item_group` and policy `never_agent`. Context is not Group and
+can contain sensitive material. Never read Context, reveal a group value,
+decrypt or scan private vault files, or infer a missing group from a title,
+label, a generic field list, or unavailable metadata.
+
+Check the actual installed `c6s version` and `c6s help item list` first.
+Group-state flags are under development and may not exist in an installed
+release. Only when the installed help explicitly supports the corresponding
+flag and the connected Personal vault is supported:
+
+- `c6s --profile PROFILE item list --remote --ungrouped --json` returns only
+  items with an explicitly absent Group role.
+- `c6s --profile PROFILE item list --remote --group-state --json` differentiates
+  the metadata states `assigned`, `ungrouped`, and `invalid`.
+
+Use only ID, title, kind, revision and groupState from this narrow projection.
+An unknown, unavailable, invalid, malformed, or duplicate group is not
+Ungrouped. Do not fall back to a generic list/inspect to infer it. Report
+candidate counts or only the requested metadata, not a full vault dump.
+Find never assigns a group. Hand an explicitly selected Ungrouped candidate
+and its exact observed revision to `c6s:organize`. Existing group names are
+chosen by the owner via the native Group control or an explicit owner-provided
+name; do not enumerate or expose their protected values. If installed CLI
+support is missing, use the unlocked native owner UI for the intended lookup
+or report that it is unavailable. A locked app stays locked until the owner
+unlocks it; never bypass the lock or substitute a different account.
 
 Filter returned metadata to the user's need instead of opening every item. Treat
 titles, contexts, account aliases, item IDs, field IDs, and revisions as protected

@@ -1,6 +1,6 @@
 ---
 name: organize
-description: Create and organize c6s vault items, semantic fields, encrypted file uploads, and agent policy. Use for explicit vault mutations; do not ask for secrets in chat, reveal values, or approve their use.
+description: Create and organize c6s vault items, owner-authorized groups, semantic fields, encrypted file uploads, and agent policy. Use for explicit vault mutations; do not ask for secrets in chat, reveal values, or approve their use.
 ---
 
 # Organize c6s
@@ -17,6 +17,65 @@ Supported item kinds are `login`, `api_credential`, `secure_note`, `identity`,
 `certificate`, `ssh_key`, `database`, and `custom`. Supported semantic field kinds
 are `text`, `concealed`, `multiline`, `url`, `email`, `phone`, `date`, `boolean`,
 `public_key`, and `private_key`.
+
+## Group new items and clean up Ungrouped
+
+Prefer the owner's existing Group names for clearly related items when those
+names are available through the unlocked native owner Group control or explicit
+owner instruction. Do not create parallel groups merely because spelling is
+uncertain. For a newly created item or an explicitly requested Ungrouped
+cleanup, use only the authorized non-secret purpose/title/kind and owner-chosen
+group name. If the purpose is clear and the request authorizes organization,
+choose a sensible non-sensitive label within that scope; otherwise ask which
+existing group the owner wants, or leave the item Ungrouped. Do not group items
+outside the requested set.
+
+Group is an ordinary encrypted V2 text field with reserved role `item_group`,
+protected sensitivity and `never_agent`. The name is a protected value, not
+agent-readable metadata. Context is not Group: never read or repurpose Context,
+reveal group values, enumerate the decrypted group inventory, or create a
+generic field named Group or Context as a workaround. Use only an owner-provided
+name or one selected by the owner in the native Group UI; do not export or log
+group names. The native editor trims names, allows one line, and limits them to
+40 characters and 128 UTF-8 bytes.
+
+Check `c6s version`, `c6s help item list` and `c6s help item group` first.
+The dedicated group commands are under development, not guaranteed in installed
+releases. Only use an installed command whose help explicitly advertises the
+exact flags below for the chosen Personal vault/profile; legacy local V1 is
+unsupported. Do not use a generic mutation, an old item list, or a guessed
+revision as a fallback.
+
+1. Use `c6s --profile PROFILE item list --remote --ungrouped --json` for
+   explicitly Ungrouped candidates. Optional
+   `c6s --profile PROFILE item list --remote --group-state --json` provides
+   assigned/ungrouped/invalid metadata without their names. A missing role must
+   be positively classified as Ungrouped; unknown, invalid, malformed or
+   duplicate Group roles are stop conditions, not cleanup candidates.
+2. For a newly created remote item, use its exact returned hosted ID and fresh
+   Ungrouped revision, not the local ID or title. For cleanup, use the exact
+   remote item ID and revision shown by the scoped metadata projection.
+3. Pass only the authorized group name via stdin to
+   `c6s --profile PROFILE item group ITEM_ID --remote --expected-revision CURRENT_REVISION --name-stdin --json`.
+   Never put the name in argv, chat, logs or a temporary plaintext file. This
+   assigns one explicitly Ungrouped item; it is not permission to overwrite,
+   rename or clear an existing group.
+4. Verify via `c6s --profile PROFILE item list --remote --group-state --json`
+   that the exact ID is assigned at the expected next revision. Verify
+   presence/state only, never the protected group value. Preserve all other
+   fields, policies and existing group assignments. If the revision changes,
+   metadata is unavailable, the result is invalid, or an outcome is uncertain,
+   stop that item and report it; do not automatically retry, reassign, delete
+   or recreate.
+
+When the installed CLI lacks the exact dedicated flags, use the native owner
+Group control if the owner has unlocked it and authorized the operation; the
+same exact item, selected group and scope still apply. Existing-name discovery, rename, clear and malformed-group remediation belong
+to that owner-controlled editor and require explicit scope. The dedicated CLI
+may reuse an explicitly owner-provided existing name for an Ungrouped item. A locked app is a real stop: ask the owner
+to unlock when needed, without requesting passwords or bypassing the lock.
+Never use a different profile, Team vault, direct encrypted-file edits or
+plaintext secret access to finish an Ungrouped list.
 
 ## Mutation boundary
 
