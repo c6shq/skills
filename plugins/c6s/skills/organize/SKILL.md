@@ -79,6 +79,13 @@ to unlock when needed, without requesting passwords or bypassing the lock.
 Never use a different profile, Team vault, direct encrypted-file edits or
 plaintext secret access to finish an Ungrouped list.
 
+## Shared operational credentials
+
+For signing or other credentials reused by multiple authorized apps, follow
+[Shared credential inventory](references/shared-credentials.md). Coordinate
+metadata edits with active dependent requests; reuse existing exact references
+rather than duplicating secret material.
+
 ## Mutation boundary
 
 For an explicit owner request to allow/revoke direct OTP code reads, first inspect

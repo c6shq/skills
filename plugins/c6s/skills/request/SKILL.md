@@ -22,6 +22,11 @@ a reason to abandon that route. Browser typing is not process injection. When th
 exact task was already authorized, trusted-app approval is the remaining approval;
 do not ask for another chat confirmation of the same executable and arguments.
 
+For a shared signing credential, follow the
+[shared credential inventory guidance](../organize/references/shared-credentials.md).
+Resolve its exact current item, field or attachment and revision; do not edit
+shared metadata during a pending or executing request.
+
 1. Confirm the selected account profile, trusted CLI device, connected remote vault,
    and the user's intended action. Pin `--profile PROFILE` on every command; do not
    change the shared default profile for an agent task.
