@@ -100,6 +100,27 @@ def validate_organization_coordination() -> None:
         assert "#organization-coordination-is-not-vault-authority" in text
 
 
+def validate_group_organization() -> None:
+    find = (PLUGIN / "skills/find/SKILL.md").read_text(encoding="utf-8")
+    organize = (PLUGIN / "skills/organize/SKILL.md").read_text(encoding="utf-8")
+    candidates = ["c6s", "--profile", "PROFILE", "item", "list", "--remote"]
+    for text in (find, organize):
+        commands = profile_commands(text)
+        assert candidates + ["--ungrouped", "--json"] in commands
+        assert candidates + ["--group-state", "--json"] in commands
+        for guard in ("item_group", "never_agent", "Context is not Group",
+                      "installed help", "Ungrouped", "invalid"):
+            assert guard in text, f"Missing group safety guidance: {guard}"
+    group = ["c6s", "--profile", "PROFILE", "item", "group", "ITEM_ID",
+             "--remote", "--expected-revision", "CURRENT_REVISION",
+             "--name-stdin", "--json"]
+    assert group not in profile_commands(find), "Find is read-only"
+    assert group in profile_commands(organize)
+    for guard in ("positive", "Never put the name in argv", "do not automatically retry",
+                  "owner-provided existing name", "locked app"):
+        assert guard in organize, f"Missing assignment safety guidance: {guard}"
+
+
 def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -107,6 +128,7 @@ def load_json(path: Path) -> dict:
 def main() -> None:
     validate_profile_binding()
     validate_organization_coordination()
+    validate_group_organization()
     codex = load_json(PLUGIN / ".codex-plugin" / "plugin.json")
     claude = load_json(PLUGIN / ".claude-plugin" / "plugin.json")
     codex_marketplace = load_json(ROOT / ".agents" / "plugins" / "marketplace.json")
@@ -114,7 +136,7 @@ def main() -> None:
     mcp = load_json(PLUGIN / ".mcp.json")["mcpServers"]["c6s"]
 
     assert codex["name"] == claude["name"] == "c6s"
-    assert codex["version"] == claude["version"] == "0.1.24"
+    assert codex["version"] == claude["version"] == "0.1.25"
     assert codex_marketplace["name"] == claude_marketplace["name"] == "c6s-skills"
     assert codex_marketplace["plugins"][0]["source"]["path"] == "./plugins/c6s"
     assert claude_marketplace["plugins"][0]["version"] == codex["version"]

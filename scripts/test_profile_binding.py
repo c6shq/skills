@@ -18,6 +18,7 @@ from validate import (
     profile_commands,
     validate_profile_binding,
     validate_organization_coordination,
+    validate_group_organization,
 )
 
 
@@ -62,6 +63,18 @@ class ProfileBindingTests(unittest.TestCase):
                         "c6s --profile OTHER org members list ORGANIZATION_ID --json"):
             with self.assertRaises(AssertionError):
                 assert_profile_pinned(shlex.split(command))
+
+    def test_group_metadata_and_exact_revision_assignment_are_pinned(self):
+        validate_group_organization()
+        for command in (
+            "c6s --profile PROFILE item list --remote --ungrouped --json",
+            "c6s --profile PROFILE item list --remote --group-state --json",
+            "c6s --profile PROFILE item group ITEM_ID --remote --expected-revision CURRENT_REVISION --name-stdin --json",
+        ):
+            args = shlex.split(command)
+            assert_profile_pinned(args)
+            with self.assertRaises(AssertionError):
+                assert_profile_pinned([args[0], *args[3:]])
 
     def test_all_documented_examples_are_pinned(self):
         validate_profile_binding()
