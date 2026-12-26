@@ -16,9 +16,9 @@ Organization metadata does not select a Team vault. Stop rather than falling
 back to Personal or local metadata when the intended item is in a Team.
 
 - List local metadata with `c6s --profile PROFILE item list --json`.
-- List synchronized metadata with `c6s --profile PROFILE item list --remote --json`.
+- For synchronized metadata, first apply [hosted metadata read compatibility](references/profiles.md#hosted-metadata-read-compatibility). Only after the corrected official CLI is installed, use `c6s --profile PROFILE item list --remote --json`.
 - Inspect an exact local item with `c6s --profile PROFILE item inspect <item-id> --json`.
-- Inspect an exact remote revision with
+- Inspect an exact remote revision using the same corrected official CLI with
   `c6s --profile PROFILE item inspect <remote-item-id> --remote --json`.
 - List one remote item's encrypted-file metadata with
   `c6s --profile PROFILE attachment list <remote-item-id> --json`; this returns IDs, revisions,
@@ -33,8 +33,8 @@ decrypt or scan private vault files, or infer a missing group from a title,
 label, a generic field list, or unavailable metadata.
 
 Check the actual installed `c6s version` and `c6s help item list` first.
-Group-state flags are under development and may not exist in an installed
-release. Only when the installed help explicitly supports the corresponding
+The dedicated Group-state flags were released in v0.11.12; older or
+different installed clients may lack them. Only when the installed help explicitly supports the corresponding
 flag and the connected Personal vault is supported:
 
 - `c6s --profile PROFILE item list --remote --ungrouped --json` returns only
@@ -55,8 +55,9 @@ or report that it is unavailable. A locked app stays locked until the owner
 unlocks it; never bypass the lock or substitute a different account.
 
 Filter returned metadata to the user's need instead of opening every item. Treat
-titles, contexts, account aliases, item IDs, field IDs, and revisions as protected
-metadata even though they are not secret values.
+titles, account aliases, item IDs, field IDs, and revisions as protected
+metadata. Context is a potentially protected arbitrary field value, not safe display
+metadata; never obtain it from a legacy list.
 
 Never run `item reveal --show`, read encrypted vault files directly, inspect
 Keychain entries, or infer a value from surrounding metadata. Never upload, mutate,
