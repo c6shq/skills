@@ -1,7 +1,7 @@
 {
   "name": "c6s",
-  "version": "0.1.27",
-  "description": "Set up, find, organize, read permitted OTPs, request, and safely run with c6s.",
+  "version": "0.2.0",
+  "description": "Find, organize and use c6s secrets and one-time codes, each use approved on your iPhone.",
   "author": {
     "name": "c6svault",
     "url": "https://c6svault.com"
@@ -9,6 +9,6 @@
   "homepage": "https://c6svault.com",
   "repository": "https://github.com/c6svault/skills",
   "license": "MIT",
-  "keywords": ["c6s", "cerberus", "secrets", "approval", "mcp"],
+  "keywords": ["c6s", "password-manager", "secrets", "approval", "mcp"],
   "skills": "./skills/"
 }

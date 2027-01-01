@@ -8,12 +8,15 @@ c6s is in beta, and these skills are a public preview.
 
 ## Install
 
-Install the command line tool first and sign in:
+Install the command line tool, sign in and approve it on your iPhone:
 
 ```sh
 brew install c6svault/tap/c6s-cli
 c6s login
+c6s device enroll
 ```
+
+The skills need c6s v0.19 or newer.
 
 Claude Code:
 
@@ -38,13 +41,13 @@ also declares the local MCP server `c6s mcp`, which is off until you turn it on.
 | --- | --- |
 | `c6s:setup` | Installs the CLI, connects an account and device, and finds connection problems |
 | `c6s:find` | Finds items, fields and files without reading their values |
-| `c6s:organize` | Creates items, sorts them into groups and uploads files |
+| `c6s:organize` | Creates, changes, groups, moves and shares items, and uploads files |
 | `c6s:request` | Asks for approval of one exact command |
 | `c6s:run` | Runs an approved command once |
-| `c6s:otp` | Uses a one-time code in an approved command |
+| `c6s:otp` | Puts a one-time code into an approved command, or reads codes for a limited time after your approval |
 
-The skills work with your Personal vault, not yet with organization vaults. No skill can
-approve a request: only you can, in the c6s app.
+The skills work with your Personal vault and with organization vaults that you can open. No
+skill can approve a request: only you can, in the c6s app.
 
 ## Feedback
 

@@ -1,73 +1,81 @@
 ---
 name: otp
-description: Use a c6s authenticator code for an authorized task. Read an already permitted code and expiry, or route approval-required fields to exact approved execution. Do not reveal the setup key, enable access, or approve requests.
+description: Use a one-time code from a c6s authenticator after the owner approves. Put one code into an approved command, or read codes for a limited time to type into a sign-in form. Do not reveal the setup key or approve requests.
 ---
 
-# Use an OTP with c6s
+# One-time codes with c6s
 
-Use the exact selected Personal vault; Team membership does not grant code-read
-authority. Follow [organization coordination](../find/references/profiles.md#organization-coordination-is-not-vault-authority),
-and stop rather than substituting a Personal or local item for a Team reference.
+Every code needs an approval on the owner's iPhone. Choose by where the code goes:
 
-Use this for a current authenticator code, not its permanent setup key. It is a
-separate mode from approval-bound injection. Inspect `c6s version` and the help
-for the chosen mode: `c6s help otp get` before a direct read, or `c6s help otp request`
-and `c6s help request wait` before approved execution. Missing direct-read support
-does not rule out supported approval-bound injection. Request a client update only
-for the mode you need; do not invent commands or treat missing help as an
-account/Keychain problem.
+| The code goes to | Use |
+| --- | --- |
+| A program that you start | `otp request`: one code, put into that process, never shown to you |
+| A form in a browser, or another place you type into | `otp session`: you read the codes for a limited time |
 
-Choose by destination and permission, not just the presence of an OTP field.
-Read [OTP routing](references/routing.md) when permission is absent/denied, the
-task needs an exact process rather than a returned code, or browser input is the
-destination. A denied direct read does not make approved OTP use unavailable.
+Prefer `otp request` when both would work.
 
-1. Establish the user's intended account and destination. Pin `--profile PROFILE`
-   for every command; do not switch the shared default. Use `c6s:find` for value-free
-   hosted metadata discovery if needed. Resolve an exact item ID and field ID.
-2. Require `kind: totp_seed`, `sensitivity: secret`, `agentPolicy: never_agent` and
-   explicit `otpCodePolicy: allow_read`. The policy grants derived-code reads only;
-   `never_agent` still forbids revealing the setup key. An absent/unknown policy is
-   not permission for direct reads. Do not change policy to make the task work.
-   Follow [hosted metadata read compatibility](../find/references/profiles.md#hosted-metadata-read-compatibility)
-   before remote inspection; only a corrected official CLI may be used for that
-   value-free lookup. Its inspect result also reports `otpCodeReadAllowed` explicitly; false means route to the alternatives below,
-   not that the authenticator is missing or broken.
-3. Immediately before the authorized destination needs its code, invoke:
+Find the item and its `totp_seed` field with `c6s:find`, and pin the account as in
+[Profile binding](../find/references/profiles.md). An item in an organization's vault is
+`ORGANIZATION_ID/VAULT_ID/ITEM_ID`.
+
+## One code for one command
+
+```sh
+c6s --profile PROFILE otp request --summary SUMMARY --inject ITEM_ID:FIELD_ID:REVISION:ENV --json -- /absolute/executable ARGS
+```
+
+Then continue with `c6s:run`. c6s makes a fresh code when the process starts. The rules of
+`c6s:request` for the executable and its arguments apply here too.
+
+## Read codes for a limited time
+
+1. Ask for a session, no longer than the task needs:
 
    ```sh
-   c6s --profile PROFILE otp get ITEM_ID --field FIELD_ID --json
+   c6s --profile PROFILE otp session ITEM_ID --duration 5m --summary SUMMARY --json
    ```
 
-   This returns `code` as a string, `generatedAt`, `expiresAt`, `remainingSeconds`,
-   `periodSeconds`, and the exact item/field/revision. Preserve leading zeroes. The
-   default five-second minimum validity can briefly wait for a new period; it
-   rereads trust and policy afterward. `--min-validity 0s` is available when the user
-   explicitly needs the current code immediately. No request/grant/process is
-   created, and no per-use approval prompt occurs for an already allowed field.
-4. Use the code only for the authorized destination while it remains valid. The
-   success result is intentionally sensitive; do not repeat the code in commentary,
-   a final answer, knowledge memory, logs, reusable scripts or general tool
-   arguments. A direct entry into the user's authorized authentication form is the
-   intended narrow use. Never retrieve or export the seed to generate codes yourself.
+   Add `--field FIELD_ID` if the item has more than one authenticator.
+2. Tell the user what to approve, and wait for the decision:
 
-If `otp_code_read_not_allowed`, stop the direct read and follow
-[OTP routing](references/routing.md). For an already authorized exact process,
-continue through `c6s:request` and `c6s:run` using approval-bound injection, one
-request and bounded wait; do not abandon the task or ask for duplicate chat
-authorization. For browser-only input, explain **2FA → Edit → Allow agent code
-reads** (older apps: **Allow CLI code reads**), or owner entry. Do not state that
-manual entry is the only supported OTP workflow. Do not issue `otp policy`, change seed policy,
-read Keychain, or use a callback/child echo to bypass a denied read. Policy changes
-belong to a separate explicit owner-authorized `c6s:organize` task.
+   ```sh
+   c6s --profile PROFILE request wait REQUEST_ID --json
+   ```
 
-Online authentication, device trust and the latest hosted policy are mandatory.
-Do not fall back to stale local state on network/Keychain/sync failures. Distinguish
-missing/ambiguous fields, invalid configuration, denial and clock/expiry errors.
-No OTP MCP result is provided; the skill uses the installed CLI.
+   Don't add `--execute`; a session runs nothing.
+3. Read the code right before you enter it:
 
-Expiry does not make disclosure harmless. If a code expires before submission, a
-fresh single read may be appropriate for the still-authorized pending input, but do
-not loop, silently resubmit a failed login/payment or retry an ambiguous side effect.
-Existing `otp request` continues to keep the code out of the agent's output; prefer
-that mode when the task requires confidential process injection.
+   ```sh
+   c6s --profile PROFILE otp get REQUEST_ID --json
+   ```
+
+   Use `code` as text, because it can start with zeroes. It is valid until `expiresAt`, and
+   the session until `sessionExpiresAt`. You can read again while the session lasts.
+4. End the session when you are done:
+
+   ```sh
+   c6s --profile PROFILE request end REQUEST_ID --json
+   ```
+
+Only the CLI that asked for a session can read its codes.
+
+## Handle a code like a password
+
+- Enter it only where the user wanted it. Keep it out of your messages, logs, files and
+  other tools.
+- If a code runs out before you submit it, read a new one. Don't submit a failed sign-in or
+  payment again by yourself.
+- Never ask for the setup key, and don't print a code from an approved program to get
+  around a session.
+
+## When it fails
+
+| Error | What to do |
+| --- | --- |
+| `otp_session_pending` | Keep waiting for the approval |
+| `otp_session_rejected` | Stop. The owner said no |
+| `otp_session_ended` | The time is over or the item changed. Ask for a new session only if the task still needs one |
+| `otp_session_required` | You used an item ID. `otp get` takes the request ID of a session |
+| `otp_policy_removed` | `otp policy` and standing code access no longer exist. Ask for a session |
+| `otp_field_ambiguous` | Name the field with `--field` |
+| `otp_vault_unavailable` | The message says why. Often the user must open that vault in c6s on the iPhone once |

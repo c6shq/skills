@@ -11,8 +11,8 @@
     {
       "name": "c6s",
       "source": "./plugins/c6s",
-      "description": "Set up, find, organize, read permitted OTPs, request, and safely run with c6s.",
-      "version": "0.1.27"
+      "description": "Find, organize and use c6s secrets and one-time codes, each use approved on your iPhone.",
+      "version": "0.2.0"
     }
   ]
 }
