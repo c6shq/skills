@@ -4,9 +4,9 @@
   "description": "Set up, find, organize, read permitted OTPs, request, and safely run with c6s.",
   "author": {
     "name": "c6svault",
-    "url": "https://c6s.app"
+    "url": "https://c6svault.com"
   },
-  "homepage": "https://docs.c6s.app",
+  "homepage": "https://c6svault.com",
   "repository": "https://github.com/c6svault/skills",
   "license": "MIT",
   "keywords": ["c6s", "cerberus", "secrets", "approval", "mcp"],
@@ -18,9 +18,9 @@
     "developerName": "c6svault",
     "category": "Productivity",
     "capabilities": ["Secure setup", "Secret metadata discovery", "Vault organization", "Permitted OTP reads", "Approval requests", "Approved execution"],
-    "websiteURL": "https://c6s.app",
-    "privacyPolicyURL": "https://c6s.app/privacy/",
-    "termsOfServiceURL": "https://c6s.app/terms/",
+    "websiteURL": "https://c6svault.com",
+    "privacyPolicyURL": "https://c6svault.com/privacy/",
+    "termsOfServiceURL": "https://c6svault.com/terms/",
     "brandColor": "#8C7CFF",
     "defaultPrompt": [
       "Find the right c6s item without revealing its value.",
