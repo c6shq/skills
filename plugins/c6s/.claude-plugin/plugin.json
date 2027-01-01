@@ -3,11 +3,11 @@
   "version": "0.1.27",
   "description": "Set up, find, organize, read permitted OTPs, request, and safely run with c6s.",
   "author": {
-    "name": "c6shq",
+    "name": "c6svault",
     "url": "https://c6s.app"
   },
   "homepage": "https://docs.c6s.app",
-  "repository": "https://github.com/c6shq/skills",
+  "repository": "https://github.com/c6svault/skills",
   "license": "MIT",
   "keywords": ["c6s", "cerberus", "secrets", "approval", "mcp"],
   "skills": "./skills/"

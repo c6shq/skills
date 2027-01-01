@@ -68,7 +68,7 @@ Exact trusted-device approval remains necessary for protected actions.
 ### New account or explicitly requested enrollment
 
 1. Install only when requested. Stable Apple Silicon macOS supports
-   `brew install c6shq/tap/c6s-cli` or the checksum-verifying public installer.
+   `brew install c6svault/tap/c6s-cli` or the checksum-verifying public installer.
 2. Sign in with `c6s login --provider google --name <profile>`. Each profile has
    isolated account credentials, device registration, and remote vault state. Use
    `c6s profile default set <name>` only when the user explicitly wants to change
