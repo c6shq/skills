@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Offline synthetic regressions for skill instructions, not live CLI isolation.
 
-The CLI contract was inspected at c6shq/c6s-cli commit
+The CLI contract was inspected at c6svault/c6s-cli commit
 2984c55cc730e07a0dc5ba0eef96d3b01e5a748e: internal/command/run.go,
 internal/command/profile_test.go, internal/account/profile.go, and
 internal/command/sync.go. No vault, account files, credentials, or CLI are read.

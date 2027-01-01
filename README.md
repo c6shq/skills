@@ -25,16 +25,16 @@ Cerberus app remains the only approval surface.
 Install the stable CLI first:
 
 ```sh
-brew install c6shq/tap/c6s-cli
+brew install c6svault/tap/c6s-cli
 ```
 
 Then add this repository as a marketplace and install the plugin:
 
 ```sh
-codex plugin marketplace add c6shq/skills
+codex plugin marketplace add c6svault/skills
 codex plugin add c6s@c6s-skills
 
-claude plugin marketplace add c6shq/skills
+claude plugin marketplace add c6svault/skills
 claude plugin install c6s@c6s-skills
 ```
 
@@ -107,10 +107,10 @@ private product source code.
 ## Feedback and security
 
 Report workflow bugs and feature requests in
-[c6shq/feedback](https://github.com/c6shq/feedback/issues/new/choose). Do not include
+[c6svault/feedback](https://github.com/c6svault/feedback/issues/new/choose). Do not include
 secret values, credentials, recovery material, or unredacted logs. Report suspected
 vulnerabilities privately using the c6s
-[security policy](https://github.com/c6shq/.github/blob/main/SECURITY.md).
+[security policy](https://github.com/c6svault/.github/blob/main/SECURITY.md).
 
 Skills 0.1.26 require an official installed CLI with the value-free general
 remote metadata correction (#115) for list/inspect; v0.11.12 Group-state metadata
