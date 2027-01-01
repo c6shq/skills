@@ -1,92 +1,65 @@
 ---
 name: request
-description: Prepare and create an exact c6s approval-gated action request, and optionally wait for its decision without executing it. Use when protected input needs trusted-device approval; do not approve or execute the request.
+description: Ask the owner to approve one exact command that uses c6s secrets, files or one-time codes, from the Personal vault or an organization's, and optionally wait for the decision. Do not approve or run the request.
 ---
 
 # Request with c6s
 
-An action request authorizes one exact process intent, not general secret access.
-Work only with remote Personal vault metadata and never resolve the referenced
-value. Follow [organization coordination](../find/references/profiles.md#organization-coordination-is-not-vault-authority).
-A Team membership or administrator role is not action authority. Stop if the
-intended reference is a Team vault; never substitute a Personal item or ask a
-manager or quorum to approve the user’s own execution.
+A request asks to run one exact command with named secrets. The owner sees the command, the
+folder and the secrets on their iPhone and decides. You never see a value.
 
-If the user wants a code returned rather than injected, use `c6s:otp` only when the
-owner has already enabled direct-code reads. Do not turn an injection request into
-a plaintext read or change policy automatically.
+1. Pin the account as in [Profile binding](../find/references/profiles.md).
+2. Get the exact item, field or file ID and the current revision with `c6s:find`. For a file,
+   the state must be `ready`. An item in an organization's vault is
+   `ORGANIZATION_ID/VAULT_ID/ITEM_ID`, and its files are always at revision 1. Stop if more
+   than one item fits.
+3. Settle the command: an absolute path to the program, its arguments and the folder. Don't
+   wrap it in a shell or widen it beyond the task.
+4. If the user hasn't already asked for exactly this, show them the command and which secret
+   goes into which variable before you send it.
+5. Create the request:
 
-For an OTP task, read [OTP routing](../otp/references/routing.md). A denied direct
-read can continue as an approval-bound exact process; missing `allow_read` is not
-a reason to abandon that route. Browser typing is not process injection. When the
-exact task was already authorized, trusted-app approval is the remaining approval;
-do not ask for another chat confirmation of the same executable and arguments.
+   ```sh
+   c6s --profile PROFILE request create --summary SUMMARY --inject ITEM:FIELD_ID:REVISION:ENV --cwd /absolute/folder --json -- /absolute/executable ARGS
+   ```
 
-For a shared signing credential, follow the
-[shared credential inventory guidance](../organize/references/shared-credentials.md).
-Resolve its exact current item, field or attachment and revision; do not edit
-shared metadata during a pending or executing request.
+   | Need | Option |
+   | --- | --- |
+   | A value in a variable | `--inject ITEM:FIELD_ID:REVISION:ENV` |
+   | A file, with its path in a variable | `--inject-file ITEM:FILE_ID:REVISION:ENV` |
+   | A one-time code in a variable | `--inject-totp ITEM:FIELD_ID:REVISION:ENV` |
 
-1. Confirm the selected account profile, trusted CLI device, connected remote vault,
-   and the user's intended action. Pin `--profile PROFILE` on every command; do not
-   change the shared default profile for an agent task.
-2. For values, use remote item list/inspect to resolve the exact item ID, field ID,
-   current revision, and `approved_injection` policy. For private files, use
-   `c6s --profile PROFILE attachment list <item-id> --json` to resolve the exact attachment ID,
-   revision, ready state, filename, media type, size, and `approved_injection`
-   policy. Stop if any part is ambiguous or ineligible; never export the file.
-   A TOTP reference is the narrow exception to ordinary injection policy: require an
-   exact `totp_seed` field classified `secret` with `never_agent`. Never request or
-   reveal the seed or return the generated code; request only its injection.
-3. Require an absolute executable path. Do not wrap the command in a shell, add
-   unreviewed arguments, or turn a narrow task into arbitrary command execution.
-4. Present the summary, executable, every argument, working directory, expiry
-   behavior, and each `item:field:revision -> ENV` or
-   `item:attachment:revision -> ENV` binding before submission when those details
-   were not already explicitly authorized.
-5. Create with `c6s --profile PROFILE request create --summary <text> --inject
-   <item>:<field>:<revision>:<ENV> [--cwd <absolute-path>] --json --
-   <absolute-executable> [args...]`. Bind an approved private file path with
-   `--inject-file <item>:<attachment>:<revision>:<ENV>`; compatible V4 requests include both timing windows;
-   older V3 creators remain supported and the CLI materializes it only after consuming the one-time grant.
-   For TOTP use `c6s --profile PROFILE otp request --summary <text> --inject
-   <item>:<field>:<revision>:<ENV> --json -- <absolute-executable> [args...]`. No code is
-   generated at request time. Tell the user that, after approval, c6s will generate a
-   fresh code immediately before the exact process starts and will not return it to
-   the agent.
-6. Read the returned request back with `c6s --profile PROFILE request inspect
-   <request-id> --json` and report its state and expiry without secret values.
-7. If asked to stay for approval, use the built-in bounded wait on that same ID and
-   profile, not a repeated create/list loop. Read [waiting and handoff](references/waiting.md)
-   before waiting. Request-only scope uses `request wait REQUEST_ID
-   --json` without `--execute`. If the user already authorized the exact action after
-   approval, hand off to `c6s:run` for its wait-and-execute mode; no extra chat approval
-   is needed after the trusted app approves that same authorized action.
+   Repeat an option for more. One request can mix Personal and organization items.
+6. Report the request ID, the summary and when it expires. Don't claim that a notification
+   arrived.
+7. If the user wants the command to run after the approval, continue with `c6s:run`. To only
+   wait, use `c6s --profile PROFILE request wait REQUEST_ID --json`. Read
+   [Waiting](references/waiting.md) first.
 
-Do not create duplicate requests after an ambiguous response. Do not approve,
-reject, execute, poll indefinitely, or claim that a notification was delivered.
-Approval belongs only to the human-controlled trusted Cerberus app.
+For a code that you must type somewhere yourself, use `c6s:otp`. For signing credentials that
+several apps share, read
+[Shared credentials](../organize/references/shared-credentials.md).
 
-CLI v0.10.4+ preflights inputs before posting. A `request_input_*`,
-`request_item_revision_unavailable`, `request_field_unavailable`, or
-`request_totp_invalid` diagnostic identifies the exact metadata reference and
-reports no grant consumption/process start. Follow that cause; do not repeatedly
-resave metadata or request approval. Nonempty short values are supported, but the
-approved process's output is suppressed to protect them. On older clients, a
-generic eligibility error can mean the old four-byte minimum even when policy is
-correct. Upgrade when authorized; never pad, combine, reveal or change a field's
-policy as a workaround. Actual value changes require the user's organize scope.
+## Times
 
-Use ordinary CLI commands pinned to the selected profile. A local credential-store
-error is not an invitation to reset login or create a connection daemon; diagnose
-with `c6s:setup`. Preserve the exact action and avoid duplicate creation after an
-ambiguous response.
+The owner has 15 minutes to decide, and the command 15 minutes to start after that.
+`c6s request config --json` shows the defaults. For one request, `--approval-ttl` and
+`--execution-ttl` take `1s` to `24h`, before `--`. Change the defaults only if the user asks.
 
-Configurable timing (CLI v0.11.3+ and compatible V4 clients): both windows default to 15m.
-Read `c6s request config --json` without changing it. For an authorized request,
-`--approval-ttl` / `--execution-ttl` override the saved defaults before `--`.
-Accept only whole seconds 1s–24h; show the selected durations with the exact intent.
-Do not silently persist preference changes. Earlier clients do not accept these
-options; inspect capabilities/help and do not re-create a request on version failure.
-Use a matching explicit wait timeout when a request-specific window exceeds the
-saved default. A configured duration is never approval or execution permission.
+## When it fails
+
+The CLI checks the references before it sends anything. The error names the one at fault:
+
+| Error | What to do |
+| --- | --- |
+| `request_item_revision_unavailable` | Find the item again and use its current revision |
+| `request_field_unavailable` | Inspect the item and use a field that it has |
+| `request_input_policy_denied` | The owner blocked this field. Tell them. Don't change the policy to get through |
+| `request_input_use_invalid` | An authenticator needs `--inject-totp`, other fields `--inject` |
+| `request_input_empty` | The field is empty. The owner fills it in |
+
+After an unclear answer, check `c6s --profile PROFILE request list --json` before you create
+another request. Don't send the same request twice.
+
+Only the owner can approve, in the c6s app. To withdraw an approved request, use
+`c6s --profile PROFILE request end REQUEST_ID --json`.

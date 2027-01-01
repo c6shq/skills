@@ -1,51 +1,34 @@
-# Shared signing credentials and operational inventory
+# Shared credentials
 
-A shared credential is an existing credential with an explicitly authorized use,
-not a grant to every app, Team member, or agent. Before a release or operation,
-identify the specific missing dependency, its owner, intended service/app,
-environment and scope. Look for that named item in the selected authorized
-profile using supported value-free metadata. Do not enumerate unrelated vault
-contents or inspect protected values merely to tidy the inventory.
+Several apps or people may use one credential, such as an Apple distribution certificate.
+Keep one item for it and refer to that item, instead of a copy for each app.
 
-For Apple signing, distinguish the team-level distribution certificate and its
-private key from provisioning profiles scoped to a specific app, bundle ID,
-team, distribution method, entitlements and validity window. If several apps
-already use the same authorized certificate, keep one canonical credential
-reference. Keep app-specific provisioning profiles separately identified; they
-are not interchangeable merely because their certificate is shared. Existing
-App Store Connect API credentials are a separate authority and purpose.
+- Look for the existing item by name first, without listing unrelated ones. If it is
+  missing, tell the user exactly what is missing. Don't make a new key, certificate or
+  profile to get around that.
+- For a credential that several people need, suggest an organization's vault. Who can use it
+  follows from who is in the vault. Move an item there only if the user asks.
+- That a credential exists doesn't mean that it may be used for this app. Each use still
+  needs its own request and approval.
 
-Use concise purpose-based titles, for example:
+## Apple signing
 
-- Apple — Shared iOS Distribution Signing
-- Apple — Example App Provisioning Profile
-- Apple — App Store Connect Release API
+These are different things, with their own items or fields:
 
-These are examples, not instructions to create items or move existing fields.
-Add team or environment qualifiers when needed to distinguish actual custody.
-An existing combined item may already hold both the shared certificate and
-explicitly identified app profiles; retain that layout unless its owner
-authorizes a separate migration. Reuse its exact existing item and field or
-attachment references. Never duplicate or generate a new private key,
-certificate, API credential or provisioning profile merely for organization
-or to work around an unavailable approval. If a required credential is absent,
-report the exact dependency and use the owner's authorized protected entry or
-existing issuer workflow; do not guess or fabricate it.
+| Credential | Belongs to |
+| --- | --- |
+| Distribution certificate with its private key | The Apple team, shared by its apps |
+| Provisioning profile | One app and one way of distribution |
+| App Store Connect API key | Uploads and other API calls |
 
-Before organizing an item, coordinate with active signing, publish and other
-approval-bound operations that use it. Do not rename, regroup, rotate, replace
-or move an item while any dependent request is pending, approved or executing.
-Wait for the operation and credential-consuming child to finish; confirm the
-owner-authorized metadata edit preserves the same item, field and attachment
-identities and policies, without exposing values. Afterward, resolve the new
-current revision through supported value-free metadata before a future request.
-Do not reuse a stale approval or claim a metadata comparison proves unchanged
-encrypted values.
+Names that say what it is for help later, for example "Apple: iOS distribution signing" or
+"Apple: Example App provisioning profile". Keep an existing layout unless the user wants it
+changed.
 
-For approved injection, bind the exact current profile, item ID, field or
-attachment ID and revision to the narrowly authorized process, as described
-in [Request](../../request/SKILL.md). Keep certificate/private-key material and
-other protected inputs out of chat, logs and repository source. Never record
-real item IDs, account IDs, certificate keys, profile bytes, or current approval
-references in a public skill or example. An inventory entry or canonical title
-does not replace trusted-device approval or grant a new credential's use.
+## Before you change a shared item
+
+Changing, grouping or moving an item gives it a new revision, and moving gives it a new ID. A
+request that names the old one stops working. So wait until no request for the item is open or
+running, and use the new revision, and ID, afterwards.
+
+Never put real item IDs, account IDs or values into a public file or example.
