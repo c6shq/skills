@@ -1,6 +1,6 @@
 # c6s skills
 
-Skills that teach Claude Code and Codex to use [c6s](https://c6svault.com), a password
+A plugin that teaches Claude Code, Codex and Grok Build to use [c6s](https://c6svault.com), a password
 manager that lets agents use a secret without seeing it. The agent asks, you approve on
 your iPhone, and the approved command runs once.
 
@@ -16,7 +16,7 @@ c6s login
 c6s device enroll
 ```
 
-The skills need c6s v0.19 or newer.
+The skills need c6s v0.21 or newer.
 
 Claude Code:
 
@@ -32,8 +32,13 @@ codex plugin marketplace add c6svault/skills
 codex plugin add c6s@c6s-skills
 ```
 
-Installing the plugin doesn't sign in, approve a device or give access to anything. It
-also declares the local MCP server `c6s mcp`, which is off until you turn it on.
+Grok Build:
+
+```sh
+grok plugin install c6svault/skills#plugins/c6s
+```
+
+Installing the plugin doesn't sign in, approve a device or give access to anything.
 
 ## Skills
 
@@ -44,10 +49,12 @@ also declares the local MCP server `c6s mcp`, which is off until you turn it on.
 | `c6s:organize` | Creates, changes, groups, moves and shares items, and uploads files |
 | `c6s:request` | Asks for approval of one exact command |
 | `c6s:run` | Runs an approved command once |
-| `c6s:otp` | Puts a one-time code into an approved command, or reads codes for a limited time after your approval |
+| `c6s:otp` | Puts a one-time code into an approved command |
+| `c6s:codes` | Reads one-time codes for a limited time after your approval |
 
 The skills work with your Personal vault and with organization vaults that you can open. No
-skill can approve a request: only you can, in the c6s app.
+skill can approve a request: only you can, in the c6s app. The
+[plugin's README](plugins/c6s/README.md) says what an agent can see and do.
 
 ## Feedback
 

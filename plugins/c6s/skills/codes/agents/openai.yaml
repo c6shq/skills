@@ -1,0 +1,4 @@
+interface:
+  display_name: "Read one-time codes with c6s"
+  short_description: "Read codes for a limited time after you approve."
+  default_prompt: "Use $codes to get the one-time code for this sign-in after I approve it."

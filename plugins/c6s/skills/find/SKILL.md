@@ -1,6 +1,6 @@
 ---
 name: find
-description: Find c6s items, fields, files and vaults, Personal or in an organization, without seeing any value. Use to get exact item, field and file IDs, revisions and agent policies; do not reveal values, change items or create requests.
+description: Find items, fields, files and vaults in c6s, the user's password manager, without seeing any value. Use when a task needs a password, API key, certificate or other secret that the user keeps in c6s, or to get exact IDs, revisions and agent policies. Changes nothing.
 ---
 
 # Find in c6s
@@ -25,6 +25,8 @@ item in it is `VAULT/ITEM_ID` in every command.
 - Show one item: `c6s --profile PROFILE item inspect VAULT/ITEM_ID --remote --json`
 - List its files: `c6s --profile PROFILE attachment list VAULT/ITEM_ID --json`
 
+A vault with `employee: true` is the user's own: nobody else in the organization uses it.
+
 If the CLI has no key for a vault, ask the user to open that vault in c6s on their iPhone
 once, then try again. Read [Organizations](references/organizations.md) for members, teams
 and roles.
@@ -43,7 +45,7 @@ the current revision and the agent policy:
 | `never_agent` | The owner blocked it. Requests are refused |
 
 An authenticator field is `totp_seed` and always `never_agent`, because its setup key never
-leaves the owner's devices. Its codes are still available after an approval: use `c6s:otp`.
+leaves the owner's devices. An approved command can still get a code from it: use `c6s:otp`.
 `otpCodeReadAllowed: false` is normal there.
 
 ## Items without a group

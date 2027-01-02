@@ -1,6 +1,6 @@
 ---
 name: run
-description: Run one approved c6s request once, or wait for the owner's approval and then run it when the user wanted that exact action. Do not create, approve, widen or repeat requests.
+description: Run one approved c6s request once, or wait for the user's approval and then run it. Use after a c6s request exists for an action the user wanted. Doesn't create, approve, widen or repeat requests.
 ---
 
 # Run with c6s
@@ -23,8 +23,7 @@ description: Run one approved c6s request once, or wait for the owner's approval
 This is the same for values, files and one-time codes, Personal or from an organization. Only
 the CLI that created a request can run it.
 
-A request that isn't a command ends differently. Read the codes of an OTP session with
-`c6s:otp`, and get an organization's result with
+A request that isn't a command has nothing to run. Get an organization's result with
 `c6s --profile PROFILE org result REQUEST_ID --json`.
 
 ## One approval, one run

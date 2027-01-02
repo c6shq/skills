@@ -15,7 +15,7 @@ selector.
 
 ## CLI version
 
-These skills describe c6s v0.19 and newer. Check `c6s version`, and `c6s help item` or the
+These skills describe c6s v0.21 and newer. Check `c6s version`, and `c6s help item` or the
 help of the command you need. If a command here is missing, the CLI is older: offer to
 update it with `c6s:setup` instead of trying something else.
 

@@ -36,5 +36,4 @@ command has to start.
   still wanted, wait again. If the command may have started, don't run it again; say that you
   are not sure.
 
-The MCP server can create, inspect and run requests, but it has no tool that waits. Use the
-CLI to wait.
+The c6s MCP server, if the user added it, has no tool that waits. Use the CLI to wait.

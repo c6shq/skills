@@ -1,16 +1,19 @@
 ---
 name: setup
-description: Install or update the c6s CLI, sign in, connect this computer to a c6s account, turn on the local MCP server, or find out why c6s doesn't work. Do not approve a device or weaken Keychain protection.
+description: Install or update the c6s command line tool, sign in, connect this computer to a c6s account, or find out why c6s doesn't work. Use when c6s is missing, signed out or failing. Never approves a device or weakens Keychain protection.
 ---
 
 # Set up c6s
+
+c6s runs on the user's own computer, and the user approves on an iPhone. If you work in a cloud
+session instead, c6s can't be used: say so and stop.
 
 Run `c6s version` and `c6s profile list --json` first. Do only what is missing.
 
 ## Install or update
 
-Install or update only if the user asked for it. On a Mac with Apple Silicon and macOS 14 or
-later:
+If `c6s` is missing or older than v0.21, tell the user, show the command and install only after
+they agree. On a Mac with Apple Silicon and macOS 14 or later:
 
 ```sh
 brew install c6svault/tap/c6s
@@ -22,7 +25,8 @@ For a Mac without Homebrew and for the Ubuntu x86_64 preview, follow
 
 ## Connect this computer
 
-The account and its first trusted device are made in the c6s app on an iPhone. Then:
+The account and its first trusted device are made in the c6s app on an iPhone. A user without
+it finds it at [c6svault.com](https://c6svault.com). Then:
 
 1. The user signs in through the browser: `c6s login --name NAME`. Google is the default;
    add `--provider apple` for Apple.
@@ -43,9 +47,10 @@ Change the default profile only if the user asks. Scripts name their profile ins
 
 ## MCP server
 
-`c6s --profile PROFILE mcp` is a local server for one profile. Use the absolute path of
-`c6s` if the client may not have it in its `PATH`. The plugin declares this server but leaves
-it off; turn it on only if the user asks.
+These skills don't need it. `c6s --profile PROFILE mcp` is a local server for one profile, which
+the plugin doesn't add. Only if the user asks for it, add it with the client's own command, for
+example `claude mcp add c6s -- c6s --profile PROFILE mcp`. `codex` and `grok` take the same
+arguments. Use the absolute path of `c6s` if the client may not have it in its `PATH`.
 
 ## When something fails
 
