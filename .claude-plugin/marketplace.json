@@ -12,7 +12,7 @@
       "name": "c6s",
       "source": "./plugins/c6s",
       "description": "Find, organize and use c6s secrets and one-time codes, each use approved on your iPhone.",
-      "version": "0.2.0"
+      "version": "0.2.1"
     }
   ]
 }

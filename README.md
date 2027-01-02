@@ -11,7 +11,7 @@ c6s is in beta, and these skills are a public preview.
 Install the command line tool, sign in and approve it on your iPhone:
 
 ```sh
-brew install c6svault/tap/c6s-cli
+brew install c6svault/tap/c6s
 c6s login
 c6s device enroll
 ```
