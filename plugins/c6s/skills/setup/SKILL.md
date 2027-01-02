@@ -13,8 +13,8 @@ Install or update only if the user asked for it. On a Mac with Apple Silicon and
 later:
 
 ```sh
-brew install c6svault/tap/c6s-cli
-brew upgrade c6svault/tap/c6s-cli
+brew install c6svault/tap/c6s
+brew upgrade c6svault/tap/c6s
 ```
 
 For a Mac without Homebrew and for the Ubuntu x86_64 preview, follow
