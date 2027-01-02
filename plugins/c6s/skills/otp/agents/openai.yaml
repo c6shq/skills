@@ -1,4 +1,4 @@
 interface:
-  display_name: "One-time codes with c6s"
-  short_description: "Use one-time codes after the owner approves."
-  default_prompt: "Use $otp to get the one-time code for this sign-in after I approve it."
+  display_name: "One-time code for a command"
+  short_description: "Put a one-time code into an approved command."
+  default_prompt: "Use $otp to run this command with a one-time code after I approve it."

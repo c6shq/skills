@@ -1,6 +1,6 @@
 ---
 name: organize
-description: Create, change, group, move, share and delete c6s items and files, in the Personal vault or an organization's, when the user asks for it. Do not ask for secrets in chat, reveal values or approve anything.
+description: Create, change, group, move, share and delete c6s items and files, in the Personal vault or an organization's. Use when the user asks to save, rename, tidy, move or share something in c6s. Never asks for secrets in chat, reveals values or approves anything.
 ---
 
 # Organize c6s
@@ -66,6 +66,9 @@ that you don't create it twice.
 
 - Send a value only through standard input, from the program or file that has it. Never put
   it in an argument, a temporary file, a log or the chat.
+- Don't write a value into the JSON yourself. Let the program that has or makes the value build
+  the JSON and pipe it to `c6s`, so that you don't see it. For a new password, pipe a random
+  generator the same way.
 - If only the user has the value, ask them to enter it in the c6s app or to run the command
   themselves.
 - `--value-stdin` keeps every line ending. Use `printf %s`, or `--strip-final-newline` for a
@@ -76,8 +79,8 @@ that you don't create it twice.
 
 `reference_only` and `approved_injection` let an agent ask for the field, with an approval
 each time. `never_agent` blocks it. Change a policy only when the user asks for that, never
-because a request was refused. An authenticator stays `never_agent`; its codes are available
-through `c6s:otp`.
+because a request was refused. An authenticator stays `never_agent`; an approved
+command can still get a code through `c6s:otp`.
 
 ## Groups
 

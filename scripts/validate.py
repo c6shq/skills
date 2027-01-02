@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins" / "c6s"
 SKILLS = PLUGIN / "skills"
-EXPECTED_SKILLS = {"setup", "find", "organize", "otp", "request", "run"}
+EXPECTED_SKILLS = {"setup", "find", "organize", "otp", "codes", "request", "run"}
 
 # Commands that work the same for every account.
 GLOBAL_COMMANDS = (
@@ -122,26 +122,25 @@ def validate_packaging() -> None:
     claude = load_json(PLUGIN / ".claude-plugin" / "plugin.json")
     codex_marketplace = load_json(ROOT / ".agents" / "plugins" / "marketplace.json")
     claude_marketplace = load_json(ROOT / ".claude-plugin" / "marketplace.json")
-    mcp = load_json(PLUGIN / ".mcp.json")["mcpServers"]["c6s"]
 
     assert codex["name"] == claude["name"] == "c6s"
     assert re.fullmatch(r"\d+\.\d+\.\d+", codex["version"])
     assert codex["version"] == claude["version"]
     assert codex["skills"] == claude["skills"] == "./skills/"
-    assert codex["mcpServers"] == "./.mcp.json"
+    assert codex["requires_local_executor"] is True
+    assert codex["description"] == claude["description"]
+    # Claude Code starts a declared server at once, so the plugin has none.
+    assert not (PLUGIN / ".mcp.json").exists()
+    assert "mcpServers" not in codex and "mcpServers" not in claude
+    # The limits of OpenAI's directory.
+    assert len(codex["interface"]["displayName"]) <= 30
+    assert len(codex["interface"]["shortDescription"]) <= 30
+    assert all(len(prompt) <= 128 for prompt in codex["interface"]["defaultPrompt"])
+    for name in ("README.md", "LICENSE", "assets/icon.png"):
+        assert (PLUGIN / name).is_file(), f"Every directory needs {name} in the plugin"
     assert codex_marketplace["name"] == claude_marketplace["name"] == "c6s-skills"
     assert codex_marketplace["plugins"][0]["source"]["path"] == "./plugins/c6s"
     assert claude_marketplace["plugins"][0]["version"] == codex["version"]
-    # The MCP server stays off until the user turns it on.
-    assert mcp == {
-        "command": "c6s",
-        "args": ["mcp"],
-        "enabled": False,
-        "env_vars": ["PATH", "C6S_PROFILE"],
-        "startup_timeout_sec": 10,
-        "tool_timeout_sec": 120,
-    }
-
     # In particular, no skill that approves a request.
     assert {path.name for path in SKILLS.iterdir() if path.is_dir()} == EXPECTED_SKILLS
     for name in EXPECTED_SKILLS:
@@ -152,6 +151,9 @@ def validate_packaging() -> None:
         assert ": " not in front[2], f"Unquoted colon in the description of {name}"
         assert "[TODO:" not in skill
         assert f"${name}" in prompt
+        assert name == "codes" or "c6s:codes" not in "".join(
+            path.read_text(encoding="utf-8") for path in (SKILLS / name).rglob("*.md")
+        ), f"{name} must not mention codes, which OpenAI's package leaves out"
 
 
 def validate_no_credentials() -> None:

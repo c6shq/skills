@@ -1,6 +1,6 @@
 ---
 name: request
-description: Ask the owner to approve one exact command that uses c6s secrets, files or one-time codes, from the Personal vault or an organization's, and optionally wait for the decision. Do not approve or run the request.
+description: Ask the user to approve, on their iPhone, one exact command that uses secrets, files or one-time codes from c6s. Use when a command needs a secret that the user keeps in c6s. Doesn't approve or run the request.
 ---
 
 # Request with c6s
@@ -36,8 +36,7 @@ folder and the secrets on their iPhone and decides. You never see a value.
    wait, use `c6s --profile PROFILE request wait REQUEST_ID --json`. Read
    [Waiting](references/waiting.md) first.
 
-For a code that you must type somewhere yourself, use `c6s:otp`. For signing credentials that
-several apps share, read
+For signing credentials that several apps share, read
 [Shared credentials](../organize/references/shared-credentials.md).
 
 ## Times
